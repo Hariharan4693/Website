@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Home - My Website</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- ---------- Navigation ---------- -->
+    <nav>
+      <div class="logo">My Website</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Pages ▼</a>
+          <ul class="dropdown">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- ---------- Main Content ---------- -->
+    <div class="container" id="home-container">
+      <h2>Available Courses</h2>
+      <div id="courseList" style="display: flex; flex-wrap: wrap; justify-content: center;"></div>
+    </div>
+
+
+
+    <script>
+      let courses = [
+        { name: "HTML Basics", price: 499 },
+        { name: "CSS Mastery", price: 599 },
+        { name: "JavaScript Essentials", price: 699 },
+        { name: "React Fundamentals", price: 899 }
+      ];
+
+      let affordableCourses = courses.filter(course => course.price < 800);
+
+      // Add new course using push()
+      courses.push({ name: "Node.js Crash Course", price: 999 });
+
+      // Display using forEach()
+      let container = document.getElementById("courseList");
+
+      affordableCourses.forEach(function(course) {
+        let div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `<h3>${course.name}</h3><p>Price: ₹${course.price}</p>`;
+        container.appendChild(div);
+      });
+    </script>
+    
+  </body>
+</html>
